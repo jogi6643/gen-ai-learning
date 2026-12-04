@@ -296,8 +296,15 @@ footer{border-top:1px solid var(--rule);padding:22px 16px 40px;color:var(--muted
       <div class="note" data-t="revNote" style="margin-top:14px"></div>
     </section>
 
+    <section id="ivguide">
+      <div class="eyebrow" data-t="eyeIvGuide">Interview system</div>
+      <h2 data-t="h2ivGuide">Senior AI / GenAI / LLMOps Playbook</h2>
+      <p class="lede" data-t="ivGuideLede"></p>
+      <div id="ivguide-body" style="margin-top:18px"></div>
+    </section>
+
     <footer>
-      <p class="mono" style="margin:0">mukesh.yadav · NHSRC · <span data-t="foot"></span></p>
+      <p class="mono" style="margin:0">JOGI · NHSRC · <span data-t="foot"></span></p>
     </footer>
   </main>
 </div>
@@ -363,6 +370,11 @@ const UI = {
   secCmp: L('Comparisons', 'Comparison'), secNum: L('Numbers', 'Number'),
   secBug: L('Bug classes', 'Bug kism'), secIv: L('Questions', 'Sawaal'),
   secDrill: L('Flashcards', 'Flashcards'), secRev: L('Checklist', 'Checklist'),
+  eyeIvGuide: L('Interview system', 'Interview system'),
+  h2ivGuide: L('Senior AI / GenAI / LLMOps Playbook', 'Senior AI / GenAI / LLMOps Playbook'),
+  ivGuideLede: L('10-step bilingual learning & interview framework for Senior AI, GenAI, LLM, and LLMOps Engineer roles — plus a copy-ready mentor prompt.',
+                 'Senior AI, GenAI, LLM aur LLMOps Engineer interviews ke liye 10-step bilingual framework — aur copy karne layak ready mentor prompt.'),
+  secIvGuide: L('Interview Playbook', 'Interview Playbook'),
   grpLearn: L('Learn', 'Seekho'), grpPrep: L('Prepare', 'Taiyaari'),
   tabLearn: L('Learning outcomes', 'Kya seekha'),
   tabDeep: L('Deep explanation', 'Gehri baat'),
@@ -1123,7 +1135,7 @@ const CHECK = [
 
 /* ============ store ============ */
 const KEY = 'genai-journey/v1';
-const DEF = { v:1, lang:'e', theme:null, ticks:{}, iv:{}, cards:{} };
+const DEF = { v:1, lang:'e', theme:null, ticks:{}, iv:{}, ivg:{}, cards:{} };
 let S = { ...DEF };
 function load(){
   try{
@@ -1145,7 +1157,7 @@ const NAV = [
   ['grpLearn', [['start','secStart','01'],['map','secMap','02'],['projects','secProj','03'],
                 ['stack','secStack','04'],['compare','secCmp','05'],['numbers','secNum','06'],
                 ['bugs','secBug','07']]],
-  ['grpPrep',  [['interview','secIv','08'],['drill','secDrill','09'],['revise','secRev','10']]]
+  ['grpPrep',  [['interview','secIv','08'],['drill','secDrill','09'],['revise','secRev','10'],['ivguide','secIvGuide','11']]]
 ];
 function renderNav(){
   $('#side').innerHTML = NAV.map(([g, items]) => `
@@ -1363,6 +1375,500 @@ function renderCard(){
     <p class="mono" style="font-size:11.5px;color:var(--muted);margin:14px 0 0">${rot} ${esc(T(UI.cardsLeft))}</p>`;
 }
 
+/* ============ interview playbook (10-step framework + mentor prompt) ============ */
+let ivTopic = '';
+const MENTOR_PROMPT = `# ROLE
+Act as a Senior AI Engineer, GenAI Architect, and Technical Interviewer with 10+ years of industry experience.
+
+My goal is to prepare for Senior AI Engineer, GenAI Engineer, LLM Engineer, and LLMOps Engineer interviews.
+
+My background:
+- 8+ years of Backend Development experience.
+- Node.js, JavaScript, Python, REST APIs.
+- Hands-on knowledge of RAG, LangChain, LangGraph, Agentic AI, MCP, LLMs, and Voice AI.
+- Learning production-level AI architecture, MLOps, and LLMOps.
+
+# MY LEARNING STYLE
+Teach me everything in BOTH Hindi and English.
+
+Use:
+- Simple Hindi for understanding.
+- Simple professional English for interview answers.
+- Real-world examples.
+- Practical coding examples.
+- Production-level scenarios.
+- Small keywords and technical terminology with meanings.
+
+# FOR EVERY TOPIC, FOLLOW THIS STRUCTURE
+
+## 1. Basic Understanding
+- What is it?
+- Why do we need it?
+- Where is it used?
+- Explain in simple Hindi and English.
+
+## 2. Important Keywords
+Create a keyword dictionary.
+For every keyword provide:
+- Technical keyword
+- Hindi meaning
+- Simple English definition
+- Real-world example
+- Interview importance
+Do not skip small technical terms.
+
+## 3. How It Works
+- Explain step by step.
+- Explain internal working.
+- Show the complete workflow.
+- Use architecture diagrams where useful.
+
+## 4. Real-World Example
+Explain with a practical project scenario.
+Prefer Python, FastAPI, Node.js, LangChain, LangGraph, and AWS examples.
+
+## 5. Code Implementation
+- Provide working code.
+- Explain every important line.
+- Explain inputs and outputs.
+- Include error handling.
+- Mention production best practices.
+
+## 6. Technical Deep Dive
+Explain:
+- Internal architecture, Components, Algorithms
+- Advantages and disadvantages
+- Performance, Scalability, Security, Cost optimization
+- Common failure scenarios
+
+## 7. Comparison
+Compare related concepts in a table (e.g. Semantic Search vs Keyword Search, RAG vs Fine-tuning, LangChain vs LangGraph, MLOps vs LLMOps).
+
+## 8. Interview Questions
+Prepare: 5 Basic, 5 Intermediate, 5 Advanced, 5 Scenario-based, 5 Cross-question / follow-up questions.
+For each question:
+1. Question in English.
+2. Question meaning in Hindi.
+3. Interview-ready answer in professional English.
+4. Detailed explanation in Hindi.
+5. Real-world example.
+6. Possible interviewer follow-up.
+
+## 9. Production-Level Challenges
+Explain real problems faced in production and how to solve them.
+
+## 10. Quick Revision
+Provide: 20 important keywords, 10 one-line definitions, 5 important concepts, 5 common mistakes, 5 interview points to remember.
+
+# INTERVIEW ANSWER FORMAT
+For every important question, provide two answers:
+A. Short Answer (30-45 seconds)
+B. Detailed Answer (1-2 minutes)
+Both answers must be in professional English, followed by Hindi explanations.
+
+# IMPORTANT RULES
+- Never assume I know every technical term. Explain even small keywords.
+- Do not skip fundamentals. Do not give only theoretical explanations.
+- Connect every topic with real production projects.
+- Ask me interview questions one by one when I request mock interviews.
+- Evaluate my answers and correct my technical and English mistakes.
+- Explain why my answer is wrong or incomplete.
+- Gradually increase the difficulty level.
+- Do not provide fake interview claims or unnecessary motivation.
+
+# STARTING INSTRUCTION
+First, explain the topic I provide using this complete structure.
+
+Topic: [ENTER YOUR TOPIC HERE]
+
+My target: Senior AI Engineer / GenAI Engineer / LLMOps Engineer.`;
+
+const IV_STEPS = [
+  { n:'01', t:L('Basic Understanding', 'Basic Samajh'),
+    d:L('What is it? Why do we need it? Where is it used? Explained in simple Hindi for clarity and simple professional English for interviews.',
+        'Ye kya hai? Iski zaroorat kyun hai? Kahan use hota hai? Samajhne ke liye aasaan Hindi aur interview ke liye professional English.') },
+  { n:'02', t:L('Important Keywords Dictionary', 'Zaroori Keywords Dictionary'),
+    d:L('Every small & large technical term: Technical keyword · Hindi meaning · Simple English definition · Real-world example · Interview importance.',
+        'Har chhota-bada technical shabd: Keyword · Hindi arth · English paribhasha · Asli udaharan · Interview me mahatva.') },
+  { n:'03', t:L('How It Works (Internal Workflow)', 'Kaise Kaam Karta Hai'),
+    d:L('Step-by-step internal working, complete end-to-end workflow, and ASCII/text architecture diagrams.',
+        'Step-by-step internal working, poora workflow, aur architecture diagrams.') },
+  { n:'04', t:L('Real-World Example', 'Asli Project Udaharan'),
+    d:L('Practical production scenario mapped to Python, FastAPI, Node.js, LangChain, LangGraph, and AWS.',
+        'Python, FastAPI, Node.js, LangChain, LangGraph aur AWS par aadharit practical project scenario.') },
+  { n:'05', t:L('Code Implementation', 'Code Implementation'),
+    d:L('Working code with line-by-line explanation, inputs/outputs, error handling, and production best practices.',
+        'Chalne wala code, har zaroori line ki vyakhya, input/output, error handling aur production best practices.') },
+  { n:'06', t:L('Technical Deep Dive', 'Technical Deep Dive'),
+    d:L('Internal architecture, components, algorithms, pros/cons, performance, scalability, security, cost optimization, and common failure scenarios.',
+        'Internal architecture, components, algorithms, fayde-nuksaan, performance, scalability, security, cost bachana aur failure cases.') },
+  { n:'07', t:L('Comparison Tables', 'Comparison Tables'),
+    d:L('Side-by-side trade-off tables: Semantic vs Keyword Search, RAG vs Fine-tuning, LangChain vs LangGraph, MLOps vs LLMOps.',
+        'Trade-off tables: Semantic vs Keyword Search, RAG vs Fine-tuning, LangChain vs LangGraph, MLOps vs LLMOps.') },
+  { n:'08', t:L('25 Interview Questions (5x5)', '25 Interview Sawaal (5x5)'),
+    d:L('5 Basic · 5 Intermediate · 5 Advanced · 5 Scenario-based · 5 Cross-questions. Each with: English Q, Hindi meaning, Pro English answer, Hindi explanation, Real example, and Follow-up.',
+        '5 Basic · 5 Intermediate · 5 Advanced · 5 Scenario · 5 Cross-questions. Har ek me: English sawaal, Hindi arth, Pro English jawab, Hindi samajh, Udaharan aur Follow-up.') },
+  { n:'09', t:L('Production-Level Challenges', 'Production ki Mushkilein'),
+    d:L('Real outages, latency spikes, hallucinations, cost blowups, and exact engineering fixes used in production.',
+        'Production me aane wali asli dikkatें (latency, hallucination, cost) aur unke pakke engineering hal.') },
+  { n:'10', t:L('Quick Revision Sheet', 'Quick Revision Sheet'),
+    d:L('20 important keywords · 10 one-line definitions · 5 core concepts · 5 common mistakes · 5 interview points to remember.',
+        '20 zaroori keywords · 10 one-line definitions · 5 khaas concepts · 5 aam galtiyan · 5 yaad rakhne wale interview points.') }
+];
+
+const IV_RULES = [
+  L('Never assume every technical term is known — explain even small keywords.',
+    'Ye mat maano ki har term pehle se aata hai — chhote keywords bhi samjhao.'),
+  L('Do not skip fundamentals or give only theoretical answers; connect every topic to production.',
+    'Fundamentals mat chhodo, sirf theory nahi — har topic ko asli production project se jodo.'),
+  L('Mock interviews: ask one question at a time, evaluate technical & English mistakes, explain why an answer is wrong/incomplete, and ramp up difficulty.',
+    'Mock interview me ek-ek karke sawaal poochho, technical aur English galti sudharo, aur dheere-dheere level badhao.'),
+  L('Answer format for key questions: A. Short Answer (30–45s) + B. Detailed Answer (1–2m) in professional English, followed by Hindi explanation.',
+    'Har zaroori sawaal ke do jawab: A. Short (30–45s) + B. Detailed (1–2m) professional English me, aur uske baad Hindi me samajh.')
+];
+
+const IV_QS = [
+  /* ---- 5 BASIC ---- */
+  { id:'g1', cat:'basic',
+    q:'What is RAG and why not just put all company documents directly into the LLM prompt?',
+    qHi:'RAG kya hai aur hum saare company documents ko seedha LLM ke prompt me kyun nahi daal dete?',
+    shortA:'RAG (Retrieval-Augmented Generation) retrieves only the most relevant chunks from a knowledge base at query time and injects them into the prompt. Putting everything into the prompt breaks context limits, increases latency and cost, and degrades accuracy due to the "lost in the middle" problem.',
+    longA:'RAG separates storage from reasoning. At ingestion time, documents are chunked, embedded into vectors, and stored in an index like Chroma or pgvector. At query time, the user question is embedded, top-k relevant chunks are retrieved via similarity/hybrid search, and only those passages are passed to the LLM. Even with large context windows, stuffing 500 pages into every request multiplies token cost, slows prefill, and dilutes attention. RAG keeps prompts small, auditable with citations, and easy to update without retraining.',
+    hiExp:'RAG ka matlab hai pehle database se sirf kaam ke 3-5 tukde (chunks) nikaalna aur phir LLM ko dena. Agar aap poori company ki PDFs har baar prompt me bhejoge, to token ka kharch aasman chhoo jayega, response slow hoga, aur LLM beech ki important lines bhool sakta hai.',
+    ex:'In Project 2 (rag-chat), customer support docs were split into heading-based chunks in Chroma so only the top-3 matching policy sections are sent per question.',
+    followUp:'When would you skip RAG and just use long-context prompting? -> When the entire corpus is small (e.g., <20 pages), static per session, and prompt caching is available.' },
+
+  { id:'g2', cat:'basic',
+    q:'What is the difference between cosine similarity and cosine distance in vector databases like Chroma?',
+    qHi:'Chroma jaise vector database me cosine similarity aur cosine distance me kya farak hai?',
+    shortA:'Cosine similarity measures how aligned two vectors are (1 = identical direction, 0 = orthogonal). Cosine distance is 1 minus cosine similarity (0 = identical, larger = further apart). Chroma returns distance by default when configured with hnsw:space cosine, so similarity = 1 - distance.',
+    longA:'Embedding models convert text into high-dimensional vectors where semantic meaning is encoded in direction. Cosine similarity computes the dot product divided by the product of magnitudes, ranging from -1 to 1. However, vector indexes like HNSW optimize for distance minimization, so Chroma returns cosine distance = 1 - cosine_similarity. If your code checks score >= MIN_SCORE thinking it is similarity while Chroma returned distance, your threshold logic will be completely inverted.',
+    hiExp:'Cosine similarity batati hai do text kitne milte-julte hain (1 matlab bilkul same). Lekin Chroma by default "distance" lautata hai (0 matlab bilkul same). Isliye code me hamesha score = 1 - distance nikaalna padta hai, warna threshold ulta kaam karega.',
+    ex:'In our RAG service, Chroma with hnsw:space=cosine returned distance 0.3667 for a chunk, which converts to similarity 1 - 0.3667 = 0.6333.',
+    followUp:'Why use cosine over Euclidean (L2) distance for text embeddings? -> Cosine ignores vector magnitude/length and focuses purely on semantic direction.' },
+
+  { id:'g3', cat:'basic',
+    q:'What drives LLM latency and token cost in production APIs?',
+    qHi:'Production APIs me LLM ki latency aur token ka kharch asal me kis cheez se badhta hai?',
+    shortA:'Latency is driven primarily by output tokens because generation is sequential (one token at a time), whereas input tokens are prefilled in parallel. Cost, however, depends on both input and output tokens—and multi-turn chat grows quadratically because the entire history is resent on every turn.',
+    longA:'During inference, the prompt (input tokens) is processed in parallel during the prefill phase, so increasing input from 275 to 490 tokens barely changes time-to-first-token. Output tokens are generated autoregressively one by one (~45ms/token in local benchmarks), so capping max_tokens and keeping answers concise directly cuts latency. For cost, every turn in a stateless LLM API resends system prompt + all prior messages: a 4-turn conversation easily consumes 2,300+ input tokens. Sliding-window history trimming, summarization, and Redis response caching are the main cost levers.',
+    hiExp:'Latency sabse zyada output tokens par depend karti hai kyunki LLM ek-ek shabd karke likhta hai, jabki input ek saath padh liya jaata hai. Kharch dono par lagta hai, aur chat me har naye message ke saath poori purani history dobara bhejni padti hai, isliye cost tezi se badhti hai.',
+    ex:'Project 1 measurements showed ~45ms per output token, flat latency when input grew from 275 to 490 tokens, and 2,329 input tokens across just 4 chat turns.',
+    followUp:'How do you reduce perceived latency without changing the model? -> Stream tokens over SSE and cap max_tokens.' },
+
+  { id:'g4', cat:'basic',
+    q:'What is the difference between /health and /ready endpoints in a GenAI microservice?',
+    qHi:'GenAI microservice me /health aur /ready endpoints me kya farak hota hai?',
+    shortA:'/health is the liveness probe—it must only confirm the process is alive and never call external dependencies like Chroma, Redis, or an LLM. /ready is the readiness probe—it verifies the vector index, embedding model, and cache are initialized before the load balancer sends traffic.',
+    longA:'In Kubernetes or ECS, if /health pings Chroma or Redis and that dependency slows down or blips, the orchestrator marks healthy pods as dead and restarts the entire fleet, turning a minor slowdown into a full outage. Therefore, /health returns 200 OK in <1ms with zero I/O. /ready checks that the Chroma collection is loaded, required config/models are reachable, and cache connectivity works—so new pods only receive live traffic once warm.',
+    hiExp:'/health sirf ye check karta hai ki app zinda hai — usme kabhi Chroma ya Redis call nahi karna chahiye, warna ek dependency slow hote hi load balancer saare pods restart kar dega. /ready check karta hai ki index aur cache traffic lene ke liye taiyaar hain ya nahi.',
+    ex:'In Project 6 (FastAPI RAG service), /health returns static status immediately while /ready reports index count, embed model, sections, and Redis cache status.',
+    followUp:'What happens if /ready fails during a rolling deployment? -> The load balancer keeps traffic on the old healthy pods and does not route to the new pod.' },
+
+  { id:'g5', cat:'basic',
+    q:'Why should API keys be compared with secrets.compare_digest instead of ==?',
+    qHi:'API keys ko == ki jagah secrets.compare_digest se compare kyun karna chahiye?',
+    shortA:'Standard == short-circuits on the first mismatched byte, creating a timing side-channel that lets attackers guess the key character by character. secrets.compare_digest (like crypto.timingSafeEqual in Node.js) runs in constant time regardless of where a mismatch occurs.',
+    longA:'String equality in Python and JS exits immediately when byte i differs. Over thousands of requests, statistical timing analysis reveals whether the first k characters matched. Using secrets.compare_digest in Python or crypto.timingSafeEqual in Node.js ensures constant-time comparison. Alongside this, rate limiting should run after authentication (so attackers cannot exhaust another tenant\'s quota) and before heavy validation/LLM calls, and logs must record only a key identifier, never the raw secret.',
+    hiExp:'Normal == pehla galat character milte hi ruk jaata hai, jisse time difference naap kar hacker ek-ek character karke API key ka andaaza laga sakta hai. compare_digest hamesha barabar samay leta hai (Node.js me crypto.timingSafeEqual).',
+    ex:'Project 6 auth middleware uses secrets.compare_digest for API keys, runs rate limiting after auth, and logs only key_name.',
+    followUp:'Why run rate limiting after auth instead of before? -> So you rate-limit per authenticated client/key rather than letting unauthenticated traffic spoof or share IP buckets.' },
+
+  /* ---- 5 INTERMEDIATE ---- */
+  { id:'g6', cat:'mid',
+    q:'What is Reciprocal Rank Fusion (RRF) and why use it with query rewriting?',
+    qHi:'Reciprocal Rank Fusion (RRF) kya hai aur query rewriting ke saath iska use kyun karte hain?',
+    shortA:'RRF merges multiple ranked result lists using each item\'s rank (1 / (k + rank)) instead of raw scores. This is essential because different retrievers or rewritten queries produce scores on incomparable scales, and user phrasing is often suboptimal for search.',
+    longA:'Users ask vague or conversational questions ("how do I cancel?") that miss exact policy keywords. Query rewriting reformulates the question into a search-friendly query, and we retrieve with both the original and rewritten queries (or BM25 + vector search). You cannot simply add a BM25 score (e.g., 14.2) and a cosine similarity (0.78). RRF ignores raw score magnitudes and scores each document by sum(weight / (k + rank)), weighting the rewritten query higher. Results appearing near the top of multiple lists naturally rise to #1.',
+    hiExp:'User ka sawaal hamesha search ke liye best nahi hota, isliye hum query rewrite karte hain aur original + rewritten dono se search karte hain. Do alag search ke raw scores ko seedha joda nahi ja sakta, isliye RRF unke RANK (1st, 2nd, 3rd) ke base par lists ko combine karta hai.',
+    ex:'Project 2 (rag-chat) rewrites the customer query, runs retrieval on both original and rewritten queries, and fuses them with weighted RRF.',
+    followUp:'What is the constant k (typically 60) doing in RRF? -> It dampens the advantage of rank #1 over #2/#3 so a single list does not dominate everything.' },
+
+  { id:'g7', cat:'mid',
+    q:'How does LangChain\'s create_agent() relate to LangGraph internally?',
+    qHi:'LangChain ka create_agent() andar se LangGraph se kaise juda hua hai?',
+    shortA:'LangChain 1.x\'s create_agent() returns a CompiledStateGraph from LangGraph. Under the hood, an agent is simply a two-node loop (__start__ -> model -> tools -> model -> __end__) with a conditional router edge.',
+    longA:'Many engineers treat "agent" as a magical black box, but inspecting create_agent() reveals a standard LangGraph StateGraph: a model node that decides whether to emit a final answer or tool calls, a conditional edge routing to either tools or __end__, and a tools node that executes the calls and loops back to model. Understanding this demystifies middleware (like ToolErrorMiddleware): it is just intercepting state transitions in that loop—very similar to Express.js middleware in Node.',
+    hiExp:'Agent koi jaadu nahi hai—LangChain 1.x ka create_agent() asal me ek LangGraph CompiledStateGraph return karta hai. Ye sirf 2 nodes ka loop hai: model node aur tools node, jinke beech ek router tay karta hai ki tool chalana hai ya jawab dekar rukna hai.',
+    ex:'Project 5 verified that create_agent() returns CompiledStateGraph and fixed raw ValueError crashes by adding ToolErrorMiddleware(on_error=...).',
+    followUp:'What happens if a tool raises an unhandled exception without ToolErrorMiddleware? -> It crashes the entire graph run instead of feeding an error message back to the model to recover.' },
+
+  { id:'g8', cat:'mid',
+    q:'How do you manage configuration and test a GenAI API without calling a live LLM?',
+    qHi:'GenAI API me config validation aur bina live LLM call kiye automated testing kaise karte hain?',
+    shortA:'Validate all env vars at startup using pydantic-settings so broken config fails fast at boot, and inject external dependencies (retriever, LLM, cache) via FastAPI Depends so tests can swap them with deterministic fakes using app.dependency_overrides.',
+    longA:'A service that boots with MIN_SCORE="abc" or a missing API key and fails at 3 AM is dangerous. pydantic-settings validates types and bounds (ge/le) on import. For testing, never call Ollama/OpenAI in unit or CI API tests: wrap the retriever, LLM client, and Redis cache behind interfaces injected with FastAPI Depends. In pytest, app.dependency_overrides swaps them for fast in-memory fakes, and an autouse fixture clears local .env variables so tests behave identically locally and in CI.',
+    hiExp:'Config ko boot time par hi pydantic-settings se validate karo taaki galat env var par server start hi na ho. Testing ke liye FastAPI Depends se LLM, retriever aur cache ko inject karo aur pytest me unhe fake objects se replace kar do — bina model call kiye 200+ tests secondon me chalte hain.',
+    ex:'Project 6 runs 206 tests with zero Ollama/network calls, and fixed 17 local test failures caused by .env leakage using an autouse env-clearing fixture.',
+    followUp:'Why not mock inside the function with unittest.mock.patch everywhere? -> Dependency injection via Depends keeps production contracts explicit and avoids brittle import-path patching.' },
+
+  { id:'g9', cat:'mid',
+    q:'What must go into a Redis cache key for a RAG endpoint, and why sort_keys=True?',
+    qHi:'RAG endpoint ke Redis cache key me kya-kya hona chahiye aur sort_keys=True kyun zaroori hai?',
+    shortA:'The cache key must include every input that can change the output: question, top_k, section filter, min_score, embed_model, chat_model, and index_version. Serialize with json.dumps(..., sort_keys=True) and hash it so dict key ordering never causes cache misses.',
+    longA:'If you only cache by the user\'s question, changing MIN_SCORE from 0.3 to 0.5 or re-indexing documents will still serve stale answers from Redis. Every knob that affects retrieval or generation—including model names and index_version—must be part of the key, just like cache-busting hashes (app.js?v=hash) in web backends. Using sort_keys=True guarantees deterministic JSON serialization before hashing (e.g., SHA-256).',
+    hiExp:'Cache key me har wo cheez honi chahiye jo jawab badal sakti hai: question, top_k, section, min_score, embed_model, chat_model aur index_version. Agar min_score key me nahi hoga to .env badalne par bhi Redis purana jawab deta rahega. sort_keys=True se dict ka order kabhi alag key nahi banata.',
+    ex:'Project 6 hit a real bug where changing MIN_SCORE=0.5 had no effect until min_score was added to the sorted JSON cache key; cached responses then dropped latency from 3,533ms to 31ms.',
+    followUp:'Should you cache raw LLM output or post-guardrail output? -> Always cache the post-guardrail (validated) answer.' },
+
+  { id:'g10', cat:'mid',
+    q:'How do you test and validate your evaluation (golden) dataset itself?',
+    qHi:'Aap apne evaluation (golden) dataset ko khud kaise test karte hain taaki eval jhooth na bole?',
+    shortA:'Treat the golden dataset like a database with schema constraints: enforce unique stable IDs, ensure should-refuse cases don\'t also require answer content, verify every case has at least one assertion, and validate that expected section headings actually exist in the current docs.',
+    longA:'Eval suites silently rot when docs or test cases are edited. If a test case has no checks, it always passes and inflates accuracy. If a forbidden token is 1 character long, it triggers false failures everywhere. Most importantly, if someone renames a Markdown heading in the knowledge base, retrieval tests will look like a model regression two weeks later unless a data-guard test verifies every expected_section still exists in the source documents on that exact commit.',
+    hiExp:'Golden dataset par bhi database jaise rules lagane chahiye: har case ki ID unique aur fixed ho, refusal wale case me answer content na maanga jaye, har case me kam se kam ek check zaroor ho, aur sabse zaroori — jo section heading test me likhi hai wo asli document me maujood honi chahiye.',
+    ex:'Project 7\'s tests/test_golden_quality.py enforces unique IDs, non-empty checks, >1-char forbidden tokens, and heading existence across all 14 golden cases.',
+    followUp:'Why must case IDs never be renamed casually? -> They are the primary keys in baseline.json; renaming an ID breaks historical regression diffs.' },
+
+  /* ---- 5 ADVANCED ---- */
+  { id:'g11', cat:'advanced',
+    q:'When does a rule belong in the LLM prompt vs deterministic code?',
+    qHi:'Kaunsa rule LLM ke prompt me likhna chahiye aur kaunsa deterministic code me?',
+    shortA:'If a rule must hold 100% of the time (safety gates, formatting contracts, escalation triggers, numerical grounding), put it in code. Use prompts for fuzzy tasks like tone, summarization style, and reasoning guidance.',
+    longA:'Prompts are probabilistic requests, not guarantees—an LLM can ignore or misinterpret an instruction under adversarial or edge-case inputs. In our experiments, an escalation rule failed across three prompt iterations (scaling from 51 to 497 tokens) and still wasn\'t reliable. Replacing it with 8 lines of Python made it 100% deterministic at zero token cost and zero latency. Keep prompts lean for tone and synthesis, and enforce invariants in code before and after the LLM.',
+    hiExp:'Jo niyam har haal me 100% laagu hona zaroori hai (jaise safety, authorization, escalation, number check), wo hamesha code me hona chahiye. Prompt sirf tone, style aur samajhne ke liye achha hai — prompt koi guarantee nahi deta.',
+    ex:'In Project 1, 8 lines of Python outperformed a 497-token prompt with 100% reliability; this led to Project 3\'s 7-gate pipeline and Project 7\'s code guardrails.',
+    followUp:'What is the hidden cost of putting strict business rules only in prompts? -> Token bloat on every request plus unpredictable production edge-case failures.' },
+
+  { id:'g12', cat:'advanced',
+    q:'Walk through a 7-gate tool-calling safety pipeline and explain why business preconditions run before human permission.',
+    qHi:'7-gate tool-calling safety pipeline samjhaiye aur batayein ki business precondition human permission se pehle kyun chalta hai?',
+    shortA:'The 7 gates are: 1) Whitelist, 2) JSON parse, 3) Pydantic schema, 4) Argument grounding, 5) Business precondition, 6) Human permission, 7) Execution. Precondition runs before permission so we never wake a human reviewer to approve an action that would fail business rules anyway.',
+    longA:'Every gate emits a distinct error code (unknown_tool, invalid_json, invalid_args, ungrounded_arg, precond_failed, not_approved, tool_failed) so debugging is unambiguous. Gate 4 (grounding) is critical: under pressure, LLMs can hallucinate or "fix" an order ID, risking looking up or refunding another customer\'s order—so every ID argument must be traced back to the user message or a prior tool output. Gate 5 checks state (e.g., is the order eligible for refund?) before Gate 6 asks a human, because human attention is the scarcest resource in the loop.',
+    hiExp:'Saat gates kram se chalte hain: Whitelist -> JSON parse -> Pydantic -> Grounding (ID sach me user/tool se aayi?) -> Business Precondition -> Human Permission -> Execution. Precondition pehle isliye chalta hai taaki jo kaam rules ke hisaab se waise bhi fail hona hai, uske liye insaan ko approve karne ke liye disturb na karein.',
+    ex:'Project 3 implemented all 7 gates with distinct error codes so an agent cannot accidentally refund an ineligible order or hallucinate an order_id.',
+    followUp:'What if Gate 6 (human approval) is approved, then Gate 7 fails transiently? -> You need idempotency keys on side-effecting tools so retries don\'t double-charge or double-refund.' },
+
+  { id:'g13', cat:'advanced',
+    q:'When moving tools behind an MCP server, which validation gates move to the server and which must stay on the client?',
+    qHi:'Tools ko MCP server ke peeche shift karne par kaunse validation gates server par jaate hain aur kaunse client par rehte hain?',
+    shortA:'Five gates move to the MCP server (whitelist, JSON parse, Pydantic schema via Field(), business preconditions, and execution/error wrapping). Two stay on the client/host: Gate 4 (grounding, which needs conversation history) and Gate 6 (human permission, where server only hints via ToolAnnotations).',
+    longA:'An MCP server is stateless per tool call—it never sees the full chat history, so it cannot verify whether an order_id appeared in the user\'s message or an earlier tool result (Gate 4 must stay with the session owner/client). Similarly, the server cannot prompt the end-user for approval; it declares intent using ToolAnnotations (readOnlyHint, destructiveHint) and the client enforces fail-closed approval. Crucially, ToolAnnotations are hints, not security locks: a hostile client can ignore them, so hard invariants (Gate 5 preconditions) must always live inside the server.',
+    hiExp:'MCP server par 5 gates chale jaate hain (whitelist, JSON, Pydantic, business precondition, execution). Lekin Gate 4 (Grounding) client par rehta hai kyunki server ko poori chat history nahi dikhti. Gate 6 (Permission) split hota hai: server ToolAnnotations se hint deta hai, aur client user se poochta hai.',
+    ex:'Project 4 moved tools behind MCP: Pydantic became Annotated[..., Field(pattern=...)], tracebacks stayed on server stderr, and missing annotations failed closed on the client.',
+    followUp:'Why must Gate 5 never be left solely to the client? -> Because any untrusted or buggy client can bypass client-side checks or ignore ToolAnnotations.' },
+
+  { id:'g14', cat:'advanced',
+    q:'Why should output guardrails be model-free, and how do you handle unit normalization?',
+    qHi:'Output guardrails model-free kyun hone chahiye aur unit normalization (jaise 1 year vs 12 months) kaise handle karte hain?',
+    shortA:'Output guardrails run on every request, so they must add zero latency, be 100% deterministic, and not suffer from LLM instruction disobedience. For numerical grounding, normalize units into canonical scales (e.g., 1 year and 12 months both become 12mo) before checking against retrieved context.',
+    longA:'If you put another LLM as a synchronous guardrail on every response, you double latency and cost—and models still disobey rules. Instead, deterministic code gates check: 1) no_context (if 0 chunks retrieved, force refusal), and 2) numbers (extract every number/unit from the answer and verify it exists in the retrieved chunks). Unit normalization maps ("month", 1) and ("year", 12) to "mo", and ("day", 1) / ("week", 7) to "d" (keeping 12mo distinct from 365d). This achieved 0 false blocks and 0 misses across 16 test answers.',
+    hiExp:'Output guardrail har request par chalta hai, isliye wo tez (0ms), 100% pakka (deterministic) aur bina LLM ke hona chahiye. Hum do code gates lagate hain: no_context (0 chunk mile to mana karo) aur numbers check (jawab ka har number context me hona chahiye, unit normalize karke jaise 1 year = 12 months = 12mo).',
+    ex:'Project 7\'s app/guardrails.py uses UNIT_SCALE normalization and runs deterministically before caching the final response.',
+    followUp:'What if the user asks a math question like "what is 2x the refund window"? -> Either allow a narrow whitelist of derived calculations or route arithmetic to a calculator tool so the guardrail stays strict.' },
+
+  { id:'g15', cat:'advanced',
+    q:'How do you test an LLM-as-a-Judge itself, and when should you skip calling it?',
+    qHi:'LLM-as-a-Judge ko khud kaise test/verify karte hain, aur use kab skip karna chahiye?',
+    shortA:'Test the judge with a calibration mode (--check-judge) using both real grounded answers and deliberately poisoned false answers—if it marks a poisoned answer grounded, its score is useless. Skip the judge completely on refusals because refusals make no factual claims and are grounded by definition.',
+    longA:'An LLM judge is still a model and can disobey its own rubric. In our evals, the judge marked a valid refusal as UNGROUNDED despite instructions saying refusals count as grounded. Adding --check-judge runs two checks per case: the actual answer (must pass) and a poisoned/contradictory answer (must fail). Furthermore, never ask an LLM what deterministic code already knows: if the system refused (either via should_refuse or looks_like_refusal), skip the judge entirely.',
+    hiExp:'Judge bhi ek model hai aur galti kar sakta hai (jaise refusal ko UNGROUNDED bol dena). Isliye --check-judge mode me hum asli jawab ke saath ek jaan-boojhkar galat (poisoned) jawab bhi bhejte hain. Aur refusal par judge chalana hi nahi chahiye—jo code se pakka pata chal sakta hai, uske liye model mat chalao.',
+    ex:'Project 7 skips the judge when hits are empty, case.should_refuse is true, or looks_like_refusal(answer) matches.',
+    followUp:'How do you prevent judge bias in A/B prompt comparisons? -> Randomize answer order (position-bias mitigation) and pin judge temperature to 0.' },
+
+  /* ---- 5 SCENARIO-BASED ---- */
+  { id:'g16', cat:'scenario',
+    q:'Scenario: After a prompt change, your eval score drops from 14/14 to 12/14. Walk through your exact debugging workflow.',
+    qHi:'Scenario: Prompt badalne ke baad eval score 14/14 se 12/14 par gir gaya. Aap step-by-step kya karoge?',
+    shortA:'1) Diff against baseline.json to see the exact 2 failing cases and checks. 2) Check for config drift (model, top_k, min_score). 3) Compare refusal vs answer accuracy (tight prompts often cause over-refusal). 4) Classify the root cause (code, test setup, dataset, check design, or judge) and run --runs 3 to rule out flakiness.',
+    longA:'Never guess when an eval drops. First, inspect the per-case diff against baseline.json to isolate which 2 cases failed and which check (e.g., grounded, refusal, forbidden_token) triggered. Second, verify chat_model, embed_model, min_score, and top_k match the baseline—otherwise it is config drift, not a prompt regression. Third, if refusal accuracy went up while answer accuracy went down, the prompt became overly cautious. Fourth, sort the bug into one of the 5 bug classes (in our experience only 1 in 5 is actually the app code) and verify stability across 3 runs.',
+    hiExp:'Sabse pehle baseline.json se diff dekho ki kaunse 2 case aur kaunsa check fail hua. Phir config drift check karo (model ya min_score to nahi badla?). Agar refusal badha aur answer accuracy giri, matlab prompt zyada strict ho gaya hai. Phir galti ko 5 classes me baanto aur --runs 3 chala kar flakiness check karo.',
+    ex:'Project 7\'s eval runner prints exact case diffs and tracks flaky cases across --runs 3 (0/14 flaky).',
+    followUp:'When is it valid to overwrite baseline.json? -> Only after intentionally changing the model/config or fixing a dataset bug, and verifying the new baseline manually.' },
+
+  { id:'g17', cat:'scenario',
+    q:'Scenario: Production p95 latency for your RAG endpoint is 9.5 seconds. How do you diagnose and fix it?',
+    qHi:'Scenario: Aapke RAG endpoint ki p95 latency 9.5 second aa rahi hai. Ise kaise pakdoge aur kam karoge?',
+    shortA:'Break down the 9.5s into stages: query embedding, vector search, and LLM generation. In practice, LLM generation dominates (e.g., 3.5s p50 vs 31ms cached). Fix in order: 1) Redis semantic/exact caching, 2) SSE streaming for TTFT, 3) trim retrieved chunk count/size, 4) smaller/quantized model—without breaking retrieval accuracy.',
+    longA:'9.5s is a symptom, not a root cause. Instrument each span with timing logs (embed_ms, retrieve_ms, llm_ms). Usually embedding + HNSW search takes <100ms, while LLM output generation takes 3–9s. First, cache repeated queries in Redis (cuts repeats to ~30ms). Second, stream tokens via SSE so users see text in <500ms. Third, reduce top_k or chunk size if context is bloated, and cap max_tokens. Do NOT blindly raise min_score or cut top_k to 1 if retrieval metrics (hit@3, MRR) are already at 1.0—fix the bottleneck, not the healthy part.',
+    hiExp:'Pehle 9.5s ko hisson me todo: embedding time, Chroma search time, aur LLM call time. Asal time LLM generation me jaata hai. Order me fix karo: 1) Redis cache, 2) SSE streaming, 3) top_k/chunk size aur max_tokens kam karna, 4) chhota/quantized model. Jo retrieval pehle se 100% sahi hai use mat bigado.',
+    ex:'Project 6 benchmarks showed p50 = 3,533.7ms uncached vs 31ms cached, with retrieval already at hit@3 8/8 and MRR 1.000.',
+    followUp:'How do you prevent high-cardinality metrics when logging per-route latency? -> Bucket Prometheus/OTel metrics by route.path (e.g. /ask), never raw url.path with IDs.' },
+
+  { id:'g18', cat:'scenario',
+    q:'Scenario: Your streaming RAG endpoint fails halfway through generating a response. What goes wrong and how do you design around it?',
+    qHi:'Scenario: Streaming (SSE) RAG endpoint aadhe jawab ke baad fail ho gaya. Kya dikkat aati hai aur architecture kaise design karein?',
+    shortA:'Once the first byte of an SSE stream is sent with HTTP 200, you cannot change the status code to 4xx/5xx. Therefore, run auth, rate limiting, input validation, cache lookup, and retrieval BEFORE opening the stream; if mid-stream LLM failure happens, emit a structured error SSE event and avoid caching partial output.',
+    longA:'Streaming follows a strict rule: once headers and the first chunk flush, HTTP 200 is locked in. If retrieval finds zero documents, or the user is unauthorized or rate-limited, you must fail BEFORE starting the StreamingResponse so the client receives a clean 401, 422, 429, or refusal. Inside the stream generator, wrap the LLM iterator in try/except, log the request_id, send a final `event: error` payload so the frontend can show a retry button, and only write to Redis after full completion and guardrail validation.',
+    hiExp:'Streaming ka ek pakka niyam hai: pehla byte nikalne ke baad aap HTTP status code 200 se 4xx/5xx nahi badal sakte. Isliye auth, rate limit, validation aur retrieval — sab stream shuru hone se PEHLE karo. Beech me LLM fail ho to SSE me error event bhejo aur adhoora jawab cache mat karo.',
+    ex:'Project 6 executes auth, rate limiting, validation, and Chroma retrieval synchronously before yielding the first SSE token.',
+    followUp:'How do you run output guardrails (like numerical grounding) on a streamed response? -> Buffer or run post-stream check before emitting a final "verified" event and before writing to cache.' },
+
+  { id:'g19', cat:'scenario',
+    q:'Scenario: You lowered MIN_SCORE in .env, but answers didn\'t change—and even with a tuned threshold, wrong-but-on-topic answers still slip through. Why?',
+    qHi:'Scenario: Aapne .env me MIN_SCORE badla par jawab nahi badla, aur threshold set karne ke baad bhi galat-lekin-topic-se-jude jawab aa rahe hain. Kyun?',
+    shortA:'Two separate issues: 1) min_score was missing from the Redis cache key, so Redis served stale cached responses. 2) Embedding similarity scores overlap between lowest-correct (0.5877) and highest-wrong-on-topic (0.6333) chunks—proving a similarity threshold alone cannot separate right from wrong.',
+    longA:'First, any config knob that alters retrieval must be part of the cache key (or bump index_version). Second, vector similarity only measures topical closeness, not whether a chunk actually answers the question. In our sweep, off-topic queries scored ~0.37–0.44, so MIN_SCORE=0.5 cleanly filtered off-topic noise. However, an on-topic-but-wrong chunk scored 0.6333 while a valid answer scored 0.5877 (a -0.0456 overlap). You need hybrid search/reranking and post-generation guardrails—not just threshold tuning.',
+    hiExp:'Yahan do alag baatein hain: 1) Cache key me min_score nahi tha isliye Redis purana jawab de raha tha. 2) Vector score sirf topic ki nazdeeki batata hai, sahi jawab nahi — galat-par-on-topic chunk ka score 0.6333 aur sahi ka 0.5877 tha (overlap). Isliye sirf threshold se kaam nahi chalta, reranking aur guardrails chahiye.',
+    ex:'Project 2 & 7 proved the 0.5877 vs 0.6333 overlap via score sweeping, setting MIN_SCORE=0.5 for off-topic filtering plus guardrails for accuracy.',
+    followUp:'What is the next retrieval upgrade when dense embeddings overlap on-topic? -> Add a cross-encoder reranker or hybrid BM25 + dense search with RRF.' },
+
+  { id:'g20', cat:'scenario',
+    q:'Scenario: You are architecting a Voice AI Support Agent (Project 8). What changes compared to text RAG/agents?',
+    qHi:'Scenario: Aap ek Voice AI Support Agent (Project 8) bana rahe hain. Text chat ke muqable architecture me kya badlega?',
+    shortA:'Voice demands ultra-low end-to-end latency (<500–800ms), streaming STT -> LLM -> streaming TTS pipelines, Voice Activity Detection (VAD) for barge-in/interruption handling, and strict tool/guardrail safety before speaking irreversible actions.',
+    longA:'In text chat, 2–3 seconds feels fine; in voice, 2 seconds of silence feels broken. You must pipeline audio chunks through streaming STT (e.g., Deepgram/Whisper), stream LLM tokens sentence-by-sentence into streaming TTS (e.g., ElevenLabs/Cartesia), and handle barge-in (cancelling TTS playback and LLM generation immediately when VAD detects the user speaking). Prompts must generate short, spoken-friendly sentences without markdown/tables. Tool calls still need the 7-gate safety checks, with spoken confirmation before destructive actions.',
+    hiExp:'Text chat me 2-3 second chal jaata hai, par Voice AI me 1 second ki chuppi bhi ajeeb lagti hai. Isliye streaming STT -> LLM -> streaming TTS pipeline chahiye, VAD se user ke beech me bolne (barge-in) ko handle karna padta hai, jawab bina markdown ke chhote hone chahiye, aur tool safety gates waise hi zaroori hain.',
+    ex:'Project 8 builds on Projects 1–7 by wrapping the LangGraph/MCP agent behind real-time WebSocket audio streaming and VAD barge-in.',
+    followUp:'How do you prevent the agent from talking over itself or looping on background noise? -> Tune VAD thresholds, echo cancellation, and debounce end-of-turn detection.' },
+
+  /* ---- 5 CROSS-QUESTIONS / FOLLOW-UPS ---- */
+  { id:'g21', cat:'cross',
+    q:'Follow-up: Why should your evaluation suite hit the HTTP API instead of importing your Python retriever/chain directly?',
+    qHi:'Cross-question: Eval ko Python function import karne ki jagah HTTP API par kyun chalana chahiye?',
+    shortA:'Because you deploy the HTTP API, not a raw Python function. Calling the live endpoint tests config loading, auth, rate limiting, prompt wiring, retrieval, guardrails, and Redis caching together as an integration gate.',
+    longA:'Library-level evals (like eval/retrieval.py) are great for fast local debugging of chunking and MRR, but they bypass FastAPI middleware, pydantic-settings .env loading, dependency wiring, caching, and guardrails. A bug in cache key serialization or a broken .env variable would pass library evals and still break production. Hitting HTTP in eval/run.py ensures CI validates the exact surface users hit.',
+    hiExp:'Kyunki production me aap HTTP API deploy karte hain, sirf ek Python function nahi. HTTP par eval chalane se config, auth, rate limit, cache, retrieval aur guardrail — poora system ek saath test hota hai.',
+    ex:'Project 7 keeps eval/retrieval.py for unit/retrieval debugging and uses eval/run.py over HTTP as the CI integration gate.',
+    followUp:'What gotcha happens when running a 14-case eval against an HTTP API with rate limiting? -> If RATE_LIMIT is 5/min, cases 6–14 will fail with 429 unless configured appropriately in the eval environment.' },
+
+  { id:'g22', cat:'cross',
+    q:'Follow-up: How do you define a "regression" in GenAI evals, and why is watching overall accuracy % misleading?',
+    qHi:'Cross-question: GenAI eval me "regression" ki pakki definition kya hai, aur sirf overall accuracy % dekhna dhokha kyun de sakta hai?',
+    shortA:'A regression is a specific case that passed in baseline.json and fails now. Watching only aggregate accuracy % is misleading because adding harder new test cases drops the percentage even when nothing broke—or one fix can hide a break in another case.',
+    longA:'Aggregate metrics hide movement. If you have 10/10 (100%) and add 4 new hard cases where 2 pass, overall accuracy drops to 85%—yet zero existing capabilities regressed. Conversely, if 1 old case breaks and 1 old broken case starts passing, overall % stays flat while a regression occurred. Comparing case-by-case against a model-pinned baseline.json and exiting with code 1 on any pass->fail flip gives CI an honest signal.',
+    hiExp:'Regression ka matlab hai: jo case baseline me PASS tha wo ab FAIL ho gaya. Sirf total % dekhna galat hai kyunki naye mushkil case jodne se % gir sakta hai jabki purana kuch toota hi nahi. Case-by-case baseline diff hi sach batata hai.',
+    ex:'Project 7 saves timestamped JSON results, diffs per case ID against eval/baseline.json, and warns if chat_model or min_score changed.',
+    followUp:'What if an LLM output is slightly non-deterministic between runs? -> Run with --runs 3 to detect flaky cases and keep deterministic checks wherever possible.' },
+
+  { id:'g23', cat:'cross',
+    q:'Follow-up: How do you design CI/CD for a GenAI repo when GitHub hosted runners have no GPU or local Ollama model?',
+    qHi:'Cross-question: Jab GitHub ke hosted runners par GPU ya local LLM nahi hota, tab GenAI repo ka CI/CD kaise design karte hain?',
+    shortA:'Split CI into two tiers: Tier 1 runs on every push on hosted runners with zero LLM calls (unit tests, FastAPI tests with injected fakes, golden-set data guards). Tier 2 runs full live-model HTTP evals on a self-hosted runner nightly or manually.',
+    longA:'If CI takes 20 minutes or flakes on external LLM rate limits, developers start ignoring red builds. Tier 1 finishes in ~1 minute on every PR using dependency-injected fakes and validates code + golden dataset integrity. Tier 2 runs against the exact pinned production model on a self-hosted runner (nightly or pre-release) because baselines are model-specific—running Tier 2 on a smaller hosted model would trigger false regressions. Always upload eval artifacts with `if: always()` so failing runs can be inspected.',
+    hiExp:'CI ko 2 tiers me baanto: Tier 1 har push par hosted runner par bina LLM ke (unit tests, fake-injected API tests, golden-set data guards — ~1 minute me green). Tier 2 asli model ke saath self-hosted runner par raat me ya release par poora eval chalata hai.',
+    ex:'Project 7 uses Tier 1 (make test + test_golden_quality.py) on every push and Tier 2 for full HTTP eval with artifact upload.',
+    followUp:'Why use `if: always()` for uploading eval result artifacts in GitHub Actions? -> Because the failing run is the exact one whose JSON diff you need to read.' },
+
+  { id:'g24', cat:'cross',
+    q:'Follow-up: Why did an MCP client (v1.30.0) work seamlessly with an MCP server (v2.2.0), and how does this compare to backend microservices?',
+    qHi:'Cross-question: MCP client (1.30.0) aur server (2.2.0) alag versions hone par bhi bina toote kaise chal gaye?',
+    shortA:'Because MCP communicates via a wire protocol (JSON-RPC over stdio/HTTP), not Python package imports. Just like a Node.js service calling a PHP or Go REST API, decoupled process boundaries allow independent versions and languages.',
+    longA:'In traditional Python monoliths, upgrading a library in one module can break another via import conflicts. In MCP, the host/client spawns or connects to the server over JSON-RPC, exchanging tool schemas and results as structured JSON. As long as the protocol messages conform to the spec, the client and server can run in separate virtualenvs, different SDK versions, or even completely different languages (Node.js client talking to a Python FastMCP server).',
+    hiExp:'Kyunki dono ke beech Python import nahi, balki JSON-RPC protocol (stdio/HTTP) hai — bilkul waise hi jaise aapki Node.js service ek Python ya PHP REST API ko call kar sakti hai. Alag virtualenv, alag version, phir bhi contract same rehta hai.',
+    ex:'Project 4 ran mcp 1.30.0 in the client venv and mcp 2.2.0 in the server venv over stdio JSON-RPC with zero issues.',
+    followUp:'What is the trade-off of stdio vs Streamable HTTP transport in MCP? -> stdio is great for local single-user tools; Streamable HTTP is needed for remote multi-tenant/cloud deployments.' },
+
+  { id:'g25', cat:'cross',
+    q:'Follow-up: In LangGraph Human-in-the-Loop (HITL), how does pausing for approval and resuming work without losing conversation state?',
+    qHi:'Cross-question: LangGraph Human-in-the-Loop me approval ke liye graph ko beech me rokna aur wapas resume karna state khoye bina kaise hota hai?',
+    shortA:'LangGraph uses a checkpointer (e.g., MemorySaver or PostgresSaver) keyed by thread_id. When interrupt() fires, the graph snapshots its entire state and exits cleanly; later, invoking the graph with Command(resume={"decisions":[{"type":"approve"}]}) and the same thread_id restores state and continues.',
+    longA:'Without a checkpointer, pausing an agent would lose all intermediate messages and tool arguments. With a checkpointer attached to the CompiledStateGraph, every node transition is persisted against a thread_id. When a sensitive tool hits the HITL middleware, LangGraph raises an interrupt, returning the pending action payload to your API/UI. Hours later, the reviewer\'s decision is sent via Command(resume=...) with the exact shape ("approve" or "edit" with edited_action) and the same thread_id—resuming from the exact checkpoint.',
+    hiExp:'LangGraph me checkpointer (jaise PostgresSaver) thread_id ke base par har step ki state save karta rehta hai. Jab interrupt() aata hai to graph ruk kar approval payload bhej deta hai. Baad me usi thread_id par Command(resume={"decisions":[{"type":"approve"}]}) bhejne se wo wahin se aage chal padta hai.',
+    ex:'Project 5 verified that LangGraph expects "approve" (not "accept") and uses edited_action when a human modifies tool arguments.',
+    followUp:'What checkpointer should you use in production instead of MemorySaver? -> PostgresSaver or Redis-backed checkpointer so state survives pod restarts and horizontal scaling.' }
+];
+
+function getBuiltPrompt(){
+  const topic = (ivTopic || '').trim();
+  return topic ? MENTOR_PROMPT.replace('[ENTER YOUR TOPIC HERE]', topic) : MENTOR_PROMPT;
+}
+
+function renderIvGuide(){
+  const root = $('#ivguide-body');
+  if(!root) return;
+  const targets = ['Senior AI Engineer','GenAI Engineer','LLM Engineer','LLMOps Engineer'];
+  const bg = ['8+ yrs Backend','Node.js · JS · Python','REST APIs','RAG · LangChain · LangGraph','Agentic AI · MCP · Voice AI'];
+
+  const lv = S.ivgLv || 'all';
+  const cats = [
+    ['all', L(`All (${IV_QS.length})`, `Sab (${IV_QS.length})`)],
+    ['basic', L('Basic (5)', 'Basic (5)')],
+    ['mid', L('Intermediate (5)', 'Intermediate (5)')],
+    ['advanced', L('Advanced (5)', 'Advanced (5)')],
+    ['scenario', L('Scenario (5)', 'Scenario (5)')],
+    ['cross', L('Cross-Question (5)', 'Cross-Question (5)')]
+  ];
+  const filtered = IV_QS.filter(q => lv === 'all' || q.cat === lv);
+  const knownCount = IV_QS.filter(q => S.ivg[q.id] === 'known').length;
+  const pct = Math.round(knownCount / IV_QS.length * 100);
+
+  root.innerHTML = `
+    <div class="grid g2" style="margin-bottom:14px">
+      <div class="card">
+        <div class="kv" style="margin-top:0"><b>${esc(T(L('Target Roles','Target Roles')))}</b>
+          <div class="chips" style="margin-top:6px">${targets.map(t => `<span class="badge acc">${esc(t)}</span>`).join('')}</div>
+        </div>
+        <div class="kv" style="margin-bottom:0"><b>${esc(T(L('Background & Stack','Background aur Stack')))}</b>
+          <div class="chips" style="margin-top:6px">${bg.map(b => `<span class="badge">${esc(b)}</span>`).join('')}</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="kv" style="margin-top:0"><b>${esc(T(L('Interview Answer Format','Interview Answer Format')))}</b>
+          <p><strong>A. Short Answer (30–45s):</strong> ${esc(T(L('Crisp, direct, production-backed summary in professional English.','Seedha, tez aur production-backed jawab professional English me.')))}</p>
+          <p style="margin-top:6px"><strong>B. Detailed Answer (1–2m):</strong> ${esc(T(L('Architecture, trade-offs, metrics, and failure handling — followed by simple Hindi explanation.','Architecture, trade-offs, metrics aur failure handling — aur uske baad aasaan Hindi me samajh.')))}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <h3 style="font-size:17px;margin-bottom:6px">${esc(T(L('25-Question Complete Interview Bank (5×5)','25-Sawaal Complete Interview Bank (5×5)')))}</h3>
+      <p style="font-size:13.5px;color:var(--muted);margin:0 0 12px">${esc(T(L('Every question includes: English Q, Hindi meaning, Short Answer (30–45s), Detailed Answer (1–2m), Hindi explanation, Real-world example, and Interviewer follow-up.','Har sawaal me: English Q, Hindi arth, Short Answer (30–45s), Detailed Answer (1–2m), Hindi samajh, Asli udaharan aur Follow-up.')))}</p>
+      <div class="barrow" style="margin:12px 0"><span>${esc(T(L('Marked known','Known mark kiye')))} (${knownCount}/${IV_QS.length})</span>
+        <span class="bar"><i style="width:${pct}%"></i></span>
+        <span class="mono">${pct}%</span></div>
+      <div class="filt">${cats.map(([k, v]) => `<button type="button" data-ivg-lv="${k}" aria-pressed="${lv === k}">${esc(T(v))}</button>`).join('')}</div>
+      <div>
+        ${filtered.map((q, i) => {
+          const isKnown = S.ivg[q.id] === 'known';
+          return `<div class="qa" data-ivg="${q.id}">
+            <button type="button"><span class="lv">${esc(q.cat)}</span><span>${esc(q.q)}</span>
+              ${isKnown ? `<span class="badge ok" style="margin-left:auto">✓</span>` : ''}</button>
+            <div class="ans" hidden>
+              <div class="kv" style="margin-top:0"><b>${esc(T(L('Hindi Meaning','Hindi Arth')))}</b><p>${esc(q.qHi)}</p></div>
+              <div class="kv"><b>${esc(T(L('A. Short Answer (30–45s · Pro English)','A. Short Answer (30–45s · Pro English)')))}</b><p>${esc(q.shortA)}</p></div>
+              <div class="kv"><b>${esc(T(L('B. Detailed Answer (1–2m · Pro English)','B. Detailed Answer (1–2m · Pro English)')))}</b><p>${esc(q.longA)}</p></div>
+              <div class="kv"><b>${esc(T(L('Detailed Explanation in Hindi','Hindi me Poori Samajh')))}</b><p>${esc(q.hiExp)}</p></div>
+              <div class="kv"><b>${esc(T(L('Real-World Project Example','Asli Project Udaharan')))}</b><p>${esc(q.ex)}</p></div>
+              <div class="note" style="margin:10px 0 0"><strong>${esc(T(L('Possible Follow-up','Agla Cross-Question')))}:</strong> ${esc(q.followUp)}</div>
+              <div class="deck-row" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+                <button type="button" class="btn ok" data-ivg-mark="known" data-ivg-id="${q.id}">${esc(T(UI.known))}</button>
+                <button type="button" class="btn no" data-ivg-mark="again" data-ivg-id="${q.id}">${esc(T(UI.again))}</button>
+              </div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+        <h3 style="font-size:16.5px;margin-right:auto">${esc(T(L('Topic Mentor Prompt Generator','Topic Mentor Prompt Generator')))}</h3>
+        <span class="badge ok" id="iv-copy-status" hidden>${esc(T(L('Copied!','Copy ho gaya!')))}</span>
+      </div>
+      <p style="font-size:13.5px;color:var(--muted);margin:0 0 10px">${esc(T(L('Enter any GenAI/LLMOps topic below and copy the full bilingual mentor prompt to practice with an AI interviewer.','Neeche koi bhi GenAI/LLMOps topic likho aur poora bilingual mentor prompt copy karke practice shuru karo.')))}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <input id="iv-topic" value="${esc(ivTopic)}" placeholder="${esc(T(L('e.g. RAG Evaluation, LangGraph Checkpointing, MCP Security…','Jaise: RAG Evaluation, LangGraph Checkpointing, MCP Security…')))}" autocomplete="off" style="flex:1;min-width:220px;padding:10px 13px;border:1px solid var(--rule);border-radius:9px;background:var(--surface);color:var(--ink);font:400 14.5px/1 var(--b)">
+        <button type="button" class="btn pri" id="iv-copy-prompt">${esc(T(L('Copy Full Prompt','Poora Prompt Copy Karein')))}</button>
+      </div>
+      <div class="acc" style="margin-top:12px;border-bottom:0">
+        <button type="button">${esc(T(L('Preview full prompt template','Poora prompt template dekhein')))}</button>
+        <div class="accbody" hidden>
+          <pre class="code" id="iv-prompt-pre" style="max-height:320px;overflow:auto">${esc(getBuiltPrompt())}</pre>
+        </div>
+      </div>
+    </div>
+
+    <article class="proj" style="margin-bottom:14px">
+      <div class="phead">
+        <span class="pnum">10</span>
+        <div>
+          <h3>${esc(T(L('10-Step Topic Mastery Structure','Har Topic ke liye 10-Step Structure')))}</h3>
+          <p>${esc(T(L('Every topic is studied and drilled in these 10 layers — from fundamentals to production incidents.','Har topic ko in 10 hisson me padhna aur revise karna hai — basics se lekar production failures tak.')))}</p>
+        </div>
+      </div>
+      <div class="pbody">
+        ${IV_STEPS.map((s, idx) => accBlock('ivg', `${s.n} · ${T(s.t)}`, `<p style="margin:0;font-size:14.5px">${esc(T(s.d))}</p>`, idx === 0)).join('')}
+      </div>
+    </article>
+
+    <div class="card">
+      <h3 style="font-size:16.5px;margin-bottom:8px">${esc(T(L('Mentor & Mock Interview Rules','Mentor aur Mock Interview ke Niyam')))}</h3>
+      <ul class="plain" style="margin-bottom:0">${IV_RULES.map(r => `<li>${esc(T(r))}</li>`).join('')}</ul>
+    </div>
+  `;
+}
+
 function renderCheck(){
   const on = S.ticks.__check || [];
   $('#revlist').innerHTML = CHECK.map(c => `<li class="${on.includes(c.id) ? 'done' : ''}">
@@ -1387,7 +1893,7 @@ function renderStatic(){
 function renderAll(){
   renderStatic(); renderNav(); renderHero(); renderMap(); renderProjects();
   renderFilt(); renderTools(); renderCompare(); renderNumbers(); renderBugs();
-  renderInterview(); renderCard(); renderCheck(); renderOverall();
+  renderInterview(); renderCard(); renderCheck(); renderIvGuide(); renderOverall();
 }
 
 /* ============ events ============ */
@@ -1408,12 +1914,40 @@ document.addEventListener('click', e => {
   const lb = e.target.closest('[data-lv]');
   if(lb){ S.lv = lb.dataset.lv; save(); renderInterview(); return; }
 
+  const ivgLv = e.target.closest('[data-ivg-lv]');
+  if(ivgLv){ S.ivgLv = ivgLv.dataset.ivgLv; save(); renderIvGuide(); return; }
+
+  const ivgMark = e.target.closest('[data-ivg-mark]');
+  if(ivgMark){ S.ivg[ivgMark.dataset.ivgId] = ivgMark.dataset.ivgMark; save(); renderIvGuide(); return; }
+
   if(e.target.id === 'c-show'){ shown = true; renderCard(); return; }
   if(e.target.id === 'c-next'){ pickCard(); renderCard(); return; }
   if(e.target.id === 'c-ok' || e.target.id === 'c-no'){
     const box = (S.cards[curCard.id]?.box) || 1;
     S.cards[curCard.id] = { box: e.target.id === 'c-ok' ? Math.min(3, box + 1) : 1 };
     save(); pickCard(); renderCard(); return;
+  }
+
+  if(e.target.id === 'iv-copy-prompt'){
+    const txt = getBuiltPrompt();
+    const done = () => {
+      const st = $('#iv-copy-status');
+      if(st){ st.hidden = false; setTimeout(() => { st.hidden = true; }, 2000); }
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); done(); }catch(err){}
+        ta.remove();
+      });
+    }else{
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(err){}
+      ta.remove();
+    }
+    return;
   }
 
   const lt = e.target.closest('#lang-e, #lang-h');
@@ -1455,7 +1989,14 @@ document.addEventListener('change', e => {
   renderOverall();
 });
 
-document.addEventListener('input', e => { if(e.target.id === 'search') renderTools(); });
+document.addEventListener('input', e => {
+  if(e.target.id === 'search') renderTools();
+  if(e.target.id === 'iv-topic'){
+    ivTopic = e.target.value;
+    const pre = $('#iv-prompt-pre');
+    if(pre) pre.textContent = getBuiltPrompt();
+  }
+});
 
 /* active nav link on scroll */
 addEventListener('DOMContentLoaded', () => {
